@@ -1,0 +1,225 @@
+% !TeX TS-program = pdflatex
+
+
+\documentclass[a4paper]{article}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage[plain]{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{\hmwkAuthorName}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#08}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2024-11-19}
+\newcommand{\hmwkAuthorName}{}
+\newcommand{\hmwkAuthorID}{}
+
+
+%
+% Title Page
+%
+
+\title{
+    \vspace{2in}
+    \textmd{\textbf{\hmwkClass:\\  \hmwkTitle}}\\
+    \normalsize\vspace{0.1in}\small{Due\ on\ \hmwkDueDate\ at 23:59}\\
+	\vspace{4in}
+}
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\textbf{\large Solution}}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Dec. 1, 2026, 23:59 UTC+8}
+\title{SI 140A-01  Probability \& Statistics for EECS, Fall 2026 \\
+Homework 8}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework. 
+\end{itemize}
+\newpage
+
+\begin{homeworkProblem}[1]
+  Let $X$ and $Y$ be two integer random variables with joint PMF
+$$
+P_{X,Y}(x,y) = \begin{cases} 
+\frac{1}{6 \cdot 2^{\min(x,y)}}, & \text{if } x,y \ge 0, |x-y| \le 1, \\
+0, & \text{otherwise.}
+\end{cases}
+$$
+
+(a) Find the marginal distributions of $X$ and $Y$.
+
+(b) Are $X$ and $Y$ independent?
+
+(c) Find $P(X=Y)$.
+\end{homeworkProblem}
+\newpage
+
+\begin{homeworkProblem}[2]
+ Let $X$ and $Y$ be i.i.d. $\text{Expo}(\lambda)$, and $T = X + Y$.
+
+\begin{enumerate}
+    \item[(a)] Find the conditional CDF of $T$ given $X = x$. Be sure to specify where it is zero.
+    \item[(b)] Find the conditional PDF $f_{T|X}(t|x)$, and verify that it is a valid PDF.
+    \item[(c)] (\emph{optional}) Find the conditional PDF $f_{X|T}(x|t)$, and verify that it is a valid PDF.  
+\noindent \textbf{Hint:} This can be done using Bayes' rule without having to know the marginal PDF of $T$, by recognizing what the conditional PDF is up to a normalizing constant---then the normalizing constant must be whatever is needed to make the conditional PDF valid.
+\end{enumerate}
+
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[3]
+ A fair die is rolled, and then a coin with probability \( p \) of Heads is flipped as many times as the die roll says, e.g., if the result of the die roll is a 3, then the coin is flipped 3 times. Let \( X \) be the result of the die roll and \( Y \) be the number of times the coin lands Heads.
+
+(a) Find the joint PMF of \( X \) and \( Y \). Are they independent?
+
+(b) Find the marginal PMFs of \( X \) and \( Y \).
+
+(c) Find the conditional PMFs of \( Y \) given \( X = x \).
+
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[4]
+A stick of length $L$ (a positive constant) is broken at a uniformly random point $X$. Given that $X=x$, another breakpoint $Y$ is chosen uniformly on the interval $[0, x]$.
+
+    \begin{enumerate}
+        \item[(a)] Find the joint PDF of $X$ and $Y$. Be sure to specify the support.
+        
+        \item[(b)] We already know that the marginal distribution of $X$ is $\text{Unif}(0, L)$. Check that marginalizing out $Y$ from the joint PDF agrees that this is the marginal distribution of $X$.
+        
+        \item[(c)] We already know that the conditional distribution of $Y$ given $X=x$ is $\text{Unif}(0, x)$. Check that using the definition of conditional PDFs (in terms of joint and marginal PDFs) agrees that this is the conditional distribution of $Y$ given $X=x$.
+
+        \item[(d)] Find the marginal PDF of $Y$.
+        
+        \item[(e)] Find the conditional PDF of $X$ given $Y=y$.
+    \end{enumerate}
+\end{homeworkProblem}
+
+ 
+ 
+
+\end{document}

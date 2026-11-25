@@ -1,0 +1,481 @@
+% !TeX program = xelatex
+% Compile with XeLaTeX in Overleaf.
+
+
+\documentclass[a4paper]{article}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+\usepackage{needspace}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}[=v4] % The homework template uses version 4 marks.
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#08}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2026-12-01}
+\newcommand{\hmwkAuthorName}{杨涵}
+\newcommand{\hmwkAuthorID}{2025531064}
+
+
+%
+% Title Page
+%
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\par\addvspace{\baselineskip}\Needspace{4\baselineskip}\noindent\textbf{\large Solution}\par\nobreak\smallskip}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Dec. 1, 2026, 23:59 UTC+8}
+\title{SI 140A-01  Probability \& Statistics for EECS, Fall 2026 \\
+Homework 8}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework. 
+\end{itemize}
+\newpage
+
+\begin{homeworkProblem}[1]
+  Let $X$ and $Y$ be two integer random variables with joint PMF
+$$
+P_{X,Y}(x,y) = \begin{cases} 
+\frac{1}{6 \cdot 2^{\min(x,y)}}, & \text{if } x,y \ge 0, |x-y| \le 1, \\
+0, & \text{otherwise.}
+\end{cases}
+$$
+
+(a) Find the marginal distributions of $X$ and $Y$.
+
+(b) Are $X$ and $Y$ independent?
+
+(c) Find $P(X=Y)$.
+
+\solution
+\begin{enumerate}[(a)]
+    \item The support conditions $x,y\geq 0$ and $|x-y|\leq 1$ restrict $y$ to $x$ or $x\pm 1$. The marginal PMF of $X$ is
+    \[
+    P_X(x)=\sum_{y=0}^{\infty}P_{X,Y}(x,y).
+    \]
+    At $x=0$,
+    \[
+    P_X(0)=P_{X,Y}(0,0)+P_{X,Y}(0,1)
+    =2\cdot\frac{1}{6\cdot 2^0}=\frac13.
+    \]
+    For $x\geq 1$, the possible values of $y$ are $x,x-1,x+1$, so
+    \begin{align*}
+    P_X(x)
+    &=P_{X,Y}(x,x)+P_{X,Y}(x,x-1)+P_{X,Y}(x,x+1)\\
+    &=2\cdot\frac{1}{6\cdot 2^x}+\frac{1}{6\cdot 2^{x-1}}
+    =\frac{2}{3\cdot 2^x}.
+    \end{align*}
+    The marginal PMF of $Y$ follows similarly.
+    \[
+    P_X(x)=
+    \begin{cases}
+    \frac13, & x=0,\\
+    \frac{2}{3\cdot 2^x}, & x=1,2,3,\ldots,\\
+    0, & \text{otherwise},
+    \end{cases}
+    \qquad
+    P_Y(y)=
+    \begin{cases}
+    \frac13, & y=0,\\
+    \frac{2}{3\cdot 2^y}, & y=1,2,3,\ldots,\\
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+
+    \item Let $x=0$ and $y=2$. Then $P_X(0)=\frac13$ and $P_Y(2)=\frac{2}{3\cdot 4}=\frac16$.
+    Since $P_{X,Y}(0,2)=0\ne P_X(0)P_Y(2)$, $X$ and $Y$ are not independent.
+
+    \item Using the joint PMF on the diagonal gives
+    \begin{align*}
+    P(X=Y)
+    &=\sum_{k=0}^{\infty}P_{X,Y}(k,k)
+    =\sum_{k=0}^{\infty}\frac{1}{6\cdot 2^k}\\
+    &=\frac16\sum_{k=0}^{\infty}\frac{1}{2^k}
+    =\frac16\lim_{n\to\infty}\frac{1-2^{-n}}{1-\frac12}
+    =\frac13.
+    \end{align*}
+\end{enumerate}
+\end{homeworkProblem}
+\newpage
+
+\begin{homeworkProblem}[2]
+ Let $X$ and $Y$ be i.i.d. $\text{Expo}(\lambda)$, and $T = X + Y$.
+
+\begin{enumerate}
+    \item[(a)] Find the conditional CDF of $T$ given $X = x$. Be sure to specify where it is zero.
+    \item[(b)] Find the conditional PDF $f_{T|X}(t|x)$, and verify that it is a valid PDF.
+    \item[(c)] (\emph{optional}) Find the conditional PDF $f_{X|T}(x|t)$, and verify that it is a valid PDF.  
+\noindent \textbf{Hint:} This can be done using Bayes' rule without having to know the marginal PDF of $T$, by recognizing what the conditional PDF is up to a normalizing constant---then the normalizing constant must be whatever is needed to make the conditional PDF valid.
+\end{enumerate}
+
+
+\solution
+For $X\sim\text{Expo}(\lambda)$, we have
+\[
+f_X(x)=
+\begin{cases}
+\lambda e^{-\lambda x}, & x\geq 0,\\
+0, & x<0,
+\end{cases}
+\qquad
+F_X(x)=\int_0^x\lambda e^{-\lambda u}\,\mathrm{d}u
+=1-e^{-\lambda x}\quad (x\geq 0).
+\]
+
+\begin{enumerate}[(a)]
+    \item Conditioning on $X=x$ gives
+    \begin{align*}
+    F_{T\mid X}(t\mid x)
+    &=P(T\leq t\mid X=x)=P(X+Y\leq t\mid X=x)\\
+    &=P(Y\leq t-x\mid X=x).
+    \end{align*}
+    Since $X$ and $Y$ are independent,
+    \[
+    P(Y\leq t-x\mid X=x)=P(Y\leq t-x)=F_Y(t-x).
+    \]
+    For $t<x$, $P(Y\leq t-x)=0$. For $t\geq x$, $F_Y(t-x)=1-e^{-\lambda(t-x)}$.
+    Therefore,
+    \[
+    F_{T\mid X}(t\mid x)=
+    \begin{cases}
+    1-e^{-\lambda(t-x)}, & t\geq x,\\
+    0, & t<x,
+    \end{cases}
+    \qquad x\geq 0.
+    \]
+
+    \item The conditional PDF is
+    \[
+    f_{T\mid X}(t\mid x)=\frac{\partial}{\partial t}F_{T\mid X}(t\mid x)
+    =
+    \begin{cases}
+    \lambda e^{-\lambda(t-x)}, & t\geq x,\\
+    0, & t<x.
+    \end{cases}
+    \]
+    \begin{enumerate}[(i)]
+        \item Nonnegativity. Since $\lambda>0$ and $e^{-\lambda(t-x)}>0$,
+        we have $f_{T\mid X}(t\mid x)\geq 0$.
+        \item Normalization. Integrating over $t$ gives
+        \begin{align*}
+        \int_{-\infty}^{\infty} f_{T\mid X}(t\mid x)\,\mathrm{d}t
+        &=\int_x^{\infty}\lambda e^{-\lambda(t-x)}\,\mathrm{d}t\\
+        &=\left[-e^{-\lambda(t-x)}\right]_x^{\infty}
+        =0+1=1.
+        \end{align*}
+    \end{enumerate}
+    Thus $f_{T\mid X}(t\mid x)$ is a valid PDF.
+
+    \Needspace{12\baselineskip}
+    \item For $0\leq x\leq t$, Bayes' rule gives
+    \begin{align*}
+    f_{X\mid T}(x\mid t)
+    &=\frac{f_{T\mid X}(t\mid x)f_X(x)}{f_T(t)}\\
+    &=\frac{\lambda e^{-\lambda(t-x)}\cdot\lambda e^{-\lambda x}}{f_T(t)}
+    =\frac{\lambda^2 e^{-\lambda t}}{f_T(t)}.
+    \end{align*}
+    This expression depends only on $\lambda$ and $t$. Denote it by $C$. Then
+    \[
+    f_{X\mid T}(x\mid t)=
+    \begin{cases}
+    C, & 0\leq x\leq t,\\
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+    Normalizing gives
+    \[
+    \int_{-\infty}^{\infty} f_{X\mid T}(x\mid t)\,\mathrm{d}x
+    =\int_0^t C\,\mathrm{d}x=1,
+    \qquad C=\frac1t.
+    \]
+    Hence
+    \[
+    f_{X\mid T}(x\mid t)=
+    \begin{cases}
+    \frac1t, & 0\leq x\leq t,\\
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+    The conditional PDF is nonnegative, and
+    \[
+    \int_0^t f_{X\mid T}(x\mid t)\,\mathrm{d}x
+    =\int_0^t \frac1t\,\mathrm{d}x=1.
+    \]
+    Thus it is a valid PDF.
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[3]
+ A fair die is rolled, and then a coin with probability \( p \) of Heads is flipped as many times as the die roll says, e.g., if the result of the die roll is a 3, then the coin is flipped 3 times. Let \( X \) be the result of the die roll and \( Y \) be the number of times the coin lands Heads.
+
+(a) Find the joint PMF of \( X \) and \( Y \). Are they independent?
+
+(b) Find the marginal PMFs of \( X \) and \( Y \).
+
+(c) Find the conditional PMFs of \( Y \) given \( X = x \).
+
+
+\solution
+\begin{enumerate}[(a)]
+    \item Since the die is fair, $P(X=x)=\frac16$. The joint PMF is
+    \[
+    P_{X,Y}(x,y)=P(X=x,Y=y)
+    =\frac16\binom{x}{y}p^y(1-p)^{x-y}.
+    \]
+    To check independence, consider the conditional PMF $P_{Y\mid X}(y\mid x)$.
+    \[
+    P(Y=2\mid X=1)=0,\qquad P(Y=2\mid X=2)=p^2.
+    \]
+    Thus $P_{Y\mid X}(y\mid x)$ differs from $P_Y(y)$ for some $x$ and $y$, so $X$ and $Y$ are not independent.
+
+    \item The marginal PMF of $X$ is
+    \[
+    P_X(x)=
+    \begin{cases}
+    \frac16, & x=1,2,3,\ldots,\\
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+    To find the marginal PMF of $Y$, sum over $x$ with $x\geq y$, $x\geq 1$, and $x\leq 6$.
+    \[
+    P_Y(y)=\sum_x P_{X,Y}(x,y)
+    =\sum_{x=\max(1,y)}^6 P_{X,Y}(x,y).
+    \]
+    Substituting the joint PMF gives
+    \[
+    P_Y(y)=
+    \begin{cases}
+    \dfrac16\displaystyle\sum_{x=\max(1,y)}^6\binom{x}{y}p^y(1-p)^{x-y},
+    & \max(1,y)\leq x\leq 6,\\
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+
+    \item The conditional PMF is obtained from
+    \[
+    P_{Y\mid X}(y\mid x)
+    =\frac{P_{X,Y}(x,y)}{P_X(x)}
+    =\frac{\frac16\binom{x}{y}p^y(1-p)^{x-y}}{\frac16}
+    =\binom{x}{y}p^y(1-p)^{x-y}.
+    \]
+    Hence
+    \[
+    P_{Y\mid X}(y\mid x)=
+    \begin{cases}
+    \binom{x}{y}p^y(1-p)^{x-y}, & y=0,1,\ldots,x,\\
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[4]
+A stick of length $L$ (a positive constant) is broken at a uniformly random point $X$. Given that $X=x$, another breakpoint $Y$ is chosen uniformly on the interval $[0, x]$.
+
+    \begin{enumerate}
+        \item[(a)] Find the joint PDF of $X$ and $Y$. Be sure to specify the support.
+        
+        \item[(b)] We already know that the marginal distribution of $X$ is $\text{Unif}(0, L)$. Check that marginalizing out $Y$ from the joint PDF agrees that this is the marginal distribution of $X$.
+        
+        \item[(c)] We already know that the conditional distribution of $Y$ given $X=x$ is $\text{Unif}(0, x)$. Check that using the definition of conditional PDFs (in terms of joint and marginal PDFs) agrees that this is the conditional distribution of $Y$ given $X=x$.
+
+        \item[(d)] Find the marginal PDF of $Y$.
+        
+        \item[(e)] Find the conditional PDF of $X$ given $Y=y$.
+    \end{enumerate}
+
+\solution
+\begin{enumerate}[(a)]
+    \item Using $f_X(x)=\frac1L$ and $f_{Y\mid X}(y\mid x)=\frac1x$, we have
+    \[
+    f_{X,Y}(x,y)=f_{Y\mid X}(y\mid x)f_X(x)
+    =\frac1L\cdot\frac1x=\frac{1}{Lx},
+    \qquad 0<y<x<L.
+    \]
+    Thus
+    \[
+    f_{X,Y}(x,y)=
+    \begin{cases}
+    \frac{1}{Lx}, & 0<y<x<L,\\
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+
+    \item Marginalizing over $Y$ gives
+    \[
+    f_X(x)=\int_{-\infty}^{\infty}f_{X,Y}(x,y)\,\mathrm{d}y
+    =\int_0^x\frac{1}{Lx}\,\mathrm{d}y
+    =\frac{1}{Lx}\cdot x=\frac1L.
+    \]
+    Hence $X\sim\text{Unif}(0,L)$.
+
+    \item By the definition of the conditional PDF,
+    \[
+    f_{Y\mid X}(y\mid x)=\frac{f_{X,Y}(x,y)}{f_X(x)}
+    =\frac{\frac{1}{Lx}}{\frac1L}=\frac1x,
+    \qquad Y\mid X=x\sim\text{Unif}(0,x).
+    \]
+
+    \item Marginalizing over $X$ gives
+    \begin{align*}
+    f_Y(y)
+    &=\int_{-\infty}^{\infty}f_{X,Y}(x,y)\,\mathrm{d}x
+    =\int_y^L\frac{1}{Lx}\,\mathrm{d}x\\
+    &=\frac1L\int_y^L\frac1x\,\mathrm{d}x=\frac1L\ln\!\left(\frac{L}{y}\right).
+    \end{align*}
+    Therefore,
+    \[
+    f_Y(y)=
+    \begin{cases}
+    \frac1L\ln\!\left(\frac{L}{y}\right), & 0<y<L,\\
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+
+    \item Using the joint and marginal PDFs,
+    \[
+    f_{X\mid Y}(x\mid y)=\frac{f_{X,Y}(x,y)}{f_Y(y)}
+    =\frac{\frac{1}{Lx}}{\frac1L\ln(L/y)}
+    =\frac{1}{x\ln(L/y)}.
+    \]
+    Hence
+    \[
+    f_{X\mid Y}(x\mid y)=
+    \begin{cases}
+    \frac{1}{x\ln(L/y)}, & y<x<L,\\
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+\end{enumerate}
+\end{homeworkProblem}
+
+ 
+ 
+
+\end{document}
