@@ -1,0 +1,454 @@
+% !TeX program = xelatex
+% Compile with XeLaTeX in Overleaf.
+
+
+\documentclass[a4paper]{article}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+\usepackage{needspace}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}[=v4] % The homework template uses version 4 marks.
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#09}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2026-12-08}
+\newcommand{\hmwkAuthorName}{杨涵}
+\newcommand{\hmwkAuthorID}{2025531064}
+
+
+%
+% Title Page
+%
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\par\addvspace{\baselineskip}\Needspace{4\baselineskip}\noindent\textbf{\large Solution}\par\nobreak\smallskip}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Dec. 8, 2026, 18:00 UTC+8}
+\title{SI 140A-01  Probability \& Statistics for EECS, Fall 2026 \\
+Homework 9}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework. 
+\end{itemize}
+\newpage
+
+\begin{homeworkProblem}[1]
+Let $X$ and $Y$ be i.i.d. $\text{Geom}(p)$, $L = \min(X,Y)$, and $M = \max(X,Y)$.
+\begin{enumerate}
+    \item[(a)] Find the joint PMF of $L$ and $M$. Are they independent?
+    \item[(b)] Find the marginal distribution of $L$ in two ways: using the joint PMF, and using a story.
+    \item[(c)] Find $EM$.
+
+    Hint: A quick way is to use (b) and the fact that $L + M = X + Y$.
+    \item[(d)] Find the joint PMF of $L$ and $M - L$. Are they independent?
+\end{enumerate}
+
+\solution
+Let $q=1-p$.
+\begin{enumerate}[(a)]
+    \item For $l>m$, $P(L=l,M=m)=0$. For $l=m$, independence gives
+    \[
+    P(L=l,M=m)=P(X=l)P(Y=m)
+    =q^lp\cdot q^lp=q^{2l}p=(1-p)^{2l}p.
+    \]
+    For $l<m$,
+    \begin{align*}
+    P(L=l,M=m)
+    &=P(X=l,Y=m)+P(X=m,Y=l)\\
+    &=2q^lp\cdot q^mp=2(1-p)^{l+m}p^2.
+    \end{align*}
+    Thus
+    \[
+    P(L=l,M=m)=
+    \begin{cases}
+    (1-p)^{2l}p, & 0\leq l=m,\\
+    2(1-p)^{l+m}p^2, & 0\leq l<m,\\
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+    Taking $l=1$ and $m=0$, we have
+    \[
+    P(L=1,M=0)=0,\qquad P(L=1)>0,\qquad P(M=0)>0.
+    \]
+    Hence $P(L=1)P(M=0)\ne P(L=1,M=0)$, so $L$ and $M$ are not independent.
+
+    \Needspace{13\baselineskip}
+    \item Marginalizing the joint PMF gives
+    \begin{align*}
+    P(L=l)
+    &=\sum_{m=l}^{\infty}P(L=l,M=m)\\
+    &=P(L=l,M=l)+\sum_{m=l+1}^{\infty}P(L=l,M=m)\\
+    &=q^{2l}p^2+\sum_{m=l+1}^{\infty}2q^{l+m}p^2\\
+    &=q^{2l}p^2+2q^lp^2\frac{q^{l+1}}{p}\\
+    &=q^{2l}p^2+2q^{2l+1}p
+    =q^{2l}p(p+2q)=q^{2l}p(1+q).
+    \end{align*}
+    Therefore,
+    \[
+    P(L=l)=(1-p)^{2l}p(2-p),\qquad l=0,1,2,\ldots.
+    \]
+
+    For a story, flip two independent coins, each with probability $p$ of Heads.
+    Then $L=\min(X,Y)$ counts the rounds in which both coins show Tails before
+    the first round with at least one Head. Thus
+    \[
+    L\sim\text{Geom}(1-q^2),\qquad
+    1-q^2=1-(1-p)^2=2p-p^2.
+    \]
+
+    \Needspace{8\baselineskip}
+    \item Since $L+M=X+Y$,
+    \[
+    \E[L]+\E[M]=\E[X]+\E[Y].
+    \]
+    Hence
+    \begin{align*}
+    \E[M]
+    &=\E[X]+\E[Y]-\E[L]
+    =\frac{q}{p}+\frac{q}{p}-\frac{q^2}{1-q^2}\\
+    &=\frac{2q+q^2}{p(1+q)}
+    =\frac{q(2+q)}{1-q^2}
+    =\frac{(1-p)(3-p)}{p(2-p)}.
+    \end{align*}
+
+    \Needspace{13\baselineskip}
+    \item Let $D=M-L$, where $l,d\in\{0,1,2,\ldots\}$. The events satisfy
+    \[
+    \{L=l,M-L=d\}=\{L=l,M=l+d\}.
+    \]
+    If $d=0$, then $l=m$, so
+    \[
+    P(L=l,M-L=0)=P(L=l,M=l)=q^{2l}p^2.
+    \]
+    If $d\geq 1$, then $m>l$, so
+    \[
+    P(L=l,M-L=d)=P(L=l,M=l+d)
+    =2q^{l+l+d}p^2=2q^{2l}q^dp^2.
+    \]
+    Thus
+    \[
+    P(L=l,M-L=d)=
+    \begin{cases}
+    (1-p)^{2l}p^2, & l\geq 0,\ d=0,\\
+    2(1-p)^{2l+d}p^2, & l\geq 0,\ d\geq 1.
+    \end{cases}
+    \]
+    This has the form $u(l)v(d)$, so $L$ and $M-L$ are independent.
+\end{enumerate}
+\end{homeworkProblem}
+\newpage
+
+\begin{homeworkProblem}[2]
+Consider the birthdays of 100 people. Assume people's birthdays are independent, and the 365 days of the year (exclude the possibility of February 29) are equally likely. Find the covariance and correlation between how many of the people were born on January 1 and how many were born on January 2.
+
+\solution
+Let $X$ and $Y$ be the numbers of people born on January 1 and January 2,
+respectively. Define indicator random variables
+\[
+I_i=
+\begin{cases}
+1, & \text{person }i\text{ was born on January 1},\\
+0, & \text{otherwise},
+\end{cases}
+\qquad
+J_i=
+\begin{cases}
+1, & \text{person }i\text{ was born on January 2},\\
+0, & \text{otherwise}.
+\end{cases}
+\]
+Then
+\[
+X=\sum_{i=1}^{100}I_i,\qquad
+Y=\sum_{j=1}^{100}J_j,\qquad
+\E[I_i]=\E[J_i]=\frac{1}{365}.
+\]
+By bilinearity of covariance,
+\[
+\Cov(X,Y)=\sum_{i=1}^{100}\sum_{j=1}^{100}\Cov(I_i,J_j).
+\]
+For $i\ne j$, $I_i$ and $J_j$ are independent, so $\Cov(I_i,J_j)=0$.
+For $i=j$, $I_iJ_i=0$, so $\E[I_iJ_i]=0$ and
+\[
+\Cov(I_i,J_i)=\E[I_iJ_i]-\E[I_i]\E[J_i]
+=-\frac{1}{365^2}.
+\]
+Therefore,
+\[
+\Cov(X,Y)=\sum_{i=1}^{100}\Cov(I_i,J_i)
+=-\frac{100}{365^2}\approx -0.00075.
+\]
+Since $X,Y\sim\text{Bin}(100,\frac{1}{365})$,
+\[
+\Var(X)=\Var(Y)=np(1-p)
+=100\cdot\frac{1}{365}\cdot\frac{364}{365}.
+\]
+Hence the correlation is
+\[
+\operatorname{Corr}(X,Y)
+=\frac{\Cov(X,Y)}{\sqrt{\Var(X)\Var(Y)}}
+=\frac{-100/365^2}{(100\cdot 364)/365^2}
+=-\frac{1}{364}.
+\]
+\end{homeworkProblem}
+
+\newpage
+
+\begin{homeworkProblem}[3]
+   Let $X$ and $Y$ be i.i.d. $\mathcal{N}(0,1)$, and let $S$ be a random sign ($1$ or $-1$, with equal probabilities) independent of $(X, Y)$.
+
+    \begin{enumerate}[(a)]
+        \item 
+        Determine whether or not $(X, Y, X+Y)$ is Multivariate Normal..
+        
+        \item
+        Determine whether or not $(X, Y, SX + SY)$ is Multivariate Normal..
+        
+        \item
+        Determine whether or not $(SX, SY)$ is Multivariate Normal..
+        \end{enumerate}
+
+\solution
+\begin{enumerate}[(a)]
+    \item Take any $a,b,c\in\mathbb{R}$. Then
+    \[
+    aX+bY+c(X+Y)=(a+c)X+(b+c)Y.
+    \]
+    Since $X$ and $Y$ are independent standard normal random variables,
+    \[
+    (a+c)X+(b+c)Y\sim\mathcal{N}\bigl(0,(a+c)^2+(b+c)^2\bigr).
+    \]
+    Thus $(X,Y,X+Y)$ is Multivariate Normal.
+
+    \Needspace{9\baselineskip}
+    \item Take $a=1$, $b=1$, and $c=-1$. Then
+    \[
+    W=X+Y-(SX+SY)=(1-S)(X+Y).
+    \]
+    Conditioning on $S$ gives
+    \begin{align*}
+    P(W=0)
+    &=P(W=0\mid S=1)P(S=1)\\
+    &\quad+P(W=0\mid S=-1)P(S=-1)\\
+    &=1\cdot\frac12+0\cdot\frac12=\frac12.
+    \end{align*}
+    Thus $W$ is not normal, so $(X,Y,SX+SY)$ is not Multivariate Normal.
+
+    \Needspace{13\baselineskip}
+    \item Take any $a,b\in\mathbb{R}$. Then
+    \[
+    W=aSX+bSY=S(aX+bY).
+    \]
+    Let $Z=aX+bY$. Then $Z\sim\mathcal{N}(0,a^2+b^2)$.
+    Conditioning on $S$ and using independence gives
+    \begin{align*}
+    P(SZ\leq t)
+    &=P(SZ\leq t\mid S=1)P(S=1)\\
+    &\quad+P(SZ\leq t\mid S=-1)P(S=-1)\\
+    &=\frac12P(Z\leq t)+\frac12P(-Z\leq t)\\
+    &=\frac12P(Z\leq t)+\frac12P(Z\leq t)
+    =P(Z\leq t).
+    \end{align*}
+    Therefore $SZ\sim\mathcal{N}(0,a^2+b^2)$, so $(SX,SY)$ is Multivariate Normal.
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[4]
+A drunk man wanders around randomly in a large space. At each step, he moves one unit of distance North, South, East, or West, with equal probabilities. Choose coordinates such that his initial position is $(0,0)$ and if he is at $(x,y)$ at some time, then one step later he is at $(x,y+1)$, $(x,y-1)$, $(x+1,y)$, or $(x-1,y)$, respectively. Let $(X_n,Y_n)$ and $R_n$ be his position and his distance from the origin after $n$ steps, respectively. \\ General hint: Note that $X_n$ is a sum of r.v.s with possible values $-1,0,1$, and likewise for $Y_n$; be careful throughout the problem about independence.
+
+\begin{enumerate}
+    \item[(a)] Determine whether or not $X_n$ is independent of $Y_n$.
+    \item[(b)] Find $\mathrm{Cov}(X_n,Y_n)$.
+    \item[(c)] Find $E(R_n^2)$.
+\end{enumerate}
+
+\solution
+\begin{enumerate}[(a)]
+    \item Let $(\delta X_i,\delta Y_i)$ be the displacement vector at step $i$.
+    After $n$ steps,
+    \[
+    X_n=\sum_{i=1}^{n}\delta X_i,\qquad
+    Y_n=\sum_{i=1}^{n}\delta Y_i.
+    \]
+    The random variables $X_n$ and $Y_n$ are not independent, since
+    \[
+    P(X_n=n,Y_n=n)=0,\qquad
+    P(X_n=n)P(Y_n=n)=\left(\frac14\right)^n\left(\frac14\right)^n\ne 0.
+    \]
+
+    \Needspace{13\baselineskip}
+    \item By bilinearity of covariance,
+    \[
+    \Cov(X_n,Y_n)=\sum_{i=1}^{n}\sum_{j=1}^{n}\Cov(\delta X_i,\delta Y_j).
+    \]
+    For $i\ne j$, $\Cov(\delta X_i,\delta Y_j)=0$.
+    For $i=j$,
+    \[
+    \E[\delta X_i]=1\cdot\frac14+(-1)\cdot\frac14+0\cdot\frac12=0,
+    \qquad \E[\delta Y_i]=0,
+    \qquad \E[\delta X_i\delta Y_i]=0.
+    \]
+    Hence
+    \[
+    \Cov(\delta X_i,\delta Y_i)
+    =\E[\delta X_i\delta Y_i]-\E[\delta X_i]\E[\delta Y_i]=0.
+    \]
+    Therefore $\Cov(X_n,Y_n)=0$.
+
+    \Needspace{14\baselineskip}
+    \item Since $R_n^2=X_n^2+Y_n^2$,
+    \[
+    \E[R_n^2]=\E[X_n^2]+\E[Y_n^2].
+    \]
+    We have
+    \[
+    \E[X_n]=\sum_{i=1}^{n}\E[\delta X_i]=0,
+    \]
+    so
+    \[
+    \E[X_n^2]=\Var(X_n)+(\E[X_n])^2
+    =\Var(X_n)=n\Var(\delta X_1).
+    \]
+    Also,
+    \begin{align*}
+    \Var(\delta X_1)
+    &=\E[(\delta X_1)^2]-(\E[\delta X_1])^2\\
+    &=1^2\cdot\frac14+(-1)^2\cdot\frac14+0^2\cdot\frac12-0
+    =\frac12.
+    \end{align*}
+    Therefore $\E[X_n^2]=\Var(X_n)=\frac n2=\E[Y_n^2]$, and
+    \[
+    \E[R_n^2]=\frac n2+\frac n2=n.
+    \]
+\end{enumerate}
+\end{homeworkProblem}
+
+ 
+ 
+
+\end{document}
