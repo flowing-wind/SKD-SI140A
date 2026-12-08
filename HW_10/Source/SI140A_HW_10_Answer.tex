@@ -1,0 +1,749 @@
+% !TeX program = xelatex
+% Compile with XeLaTeX in Overleaf.
+
+
+\documentclass[a4paper]{article}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+\usepackage{needspace}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}[=v4] % The homework template uses version 4 marks.
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#10}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2026-12-15}
+\newcommand{\hmwkAuthorName}{杨涵}
+\newcommand{\hmwkAuthorID}{2025531064}
+
+
+%
+% Title Page
+%
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\par\addvspace{\baselineskip}\Needspace{4\baselineskip}\noindent\textbf{\large Solution}\par\nobreak\smallskip}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\setlength{\emergencystretch}{2em}
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue!55!black},
+    commentstyle=\color{gray!70!black},
+    stringstyle=\color{teal!55!black},
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{black!25},
+    framesep=5pt,
+    aboveskip=0.7\baselineskip,
+    belowskip=0.7\baselineskip
+}
+
+\begin{document}
+
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Dec. 15, 2026, 18:00 UTC+8}
+\title{SI 140A-01  Probability \& Statistics for EECS, Fall 2026 \\
+Homework 10}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework. 
+\end{itemize}
+\newpage
+
+
+\begin{homeworkProblem}[1]
+\begin{enumerate}[(a)]
+	\item Let $X$ and $Y$ be i.i.d. $\mathcal{N}(0,1)$, and $Z=\frac{X}{Y}$. Find the PDF of $Z$.	
+	\item Let $X$ and $Y$ be i.i.d. $\operatorname{Unif}(0,1), W=X \cdot Y$, and $Z=\frac{X}{Y}$. Find the joint PDF of $(W, Z)$.
+	\item A point $(X, Y)$ is picked at random uniformly in the unit circle. Find the joint PDF of $R$ and $X$, where $R=\sqrt{X^{2}+Y^{2}}$.
+    \item A point $(X, Y, Z)$ is picked uniformly at random inside the unit ball of $\mathbb{R}^{3}$. Find the joint PDF of $Z$ and $R$, where $R=\sqrt{X^{2}+Y^{2}+Z^{2}}$.
+\end{enumerate}
+
+\solution
+\begin{enumerate}[(a)]
+    \item By independence,
+    \[
+    f_{X,Y}(x,y)=f_X(x)f_Y(y)
+    =\frac{1}{2\pi}e^{-(x^2+y^2)/2},\qquad x,y\in\mathbb R.
+    \]
+    Use the transformation $z=x/y$, keeping $y$ as the second coordinate.
+    Its inverse is $x=zy$, and the Jacobian is
+    \[
+    J=\frac{\partial(x,y)}{\partial(z,y)}
+    =\begin{vmatrix}y&z\\0&1\end{vmatrix}=y,
+    \qquad |J|=|y|.
+    \]
+    Hence
+    \[
+    f_{Z,Y}(z,y)=f_{X,Y}(zy,y)|y|
+    =\frac{|y|}{2\pi}e^{-(1+z^2)y^2/2}.
+    \]
+    Integrating out $y$ and using symmetry gives
+    \begin{align*}
+    f_Z(z)
+    &=\int_{-\infty}^{\infty}
+    \frac{|y|}{2\pi}e^{-(1+z^2)y^2/2}\,dy\\
+    &=\frac{1}{\pi}\int_0^\infty y e^{-(1+z^2)y^2/2}\,dy
+    =\frac{1}{\pi(1+z^2)}\int_0^\infty e^{-t}\,dt\\
+    &=\frac{1}{\pi(1+z^2)},\qquad z\in\mathbb R,
+    \end{align*}
+    where $t=(1+z^2)y^2/2$ and $dt=(1+z^2)y\,dy$.
+
+    \Needspace{14\baselineskip}
+    \item The joint PDF of $X$ and $Y$ is
+    \[
+    f_{X,Y}(x,y)=
+    \begin{cases}
+    1, & 0<x<1,\ 0<y<1,\\
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+    From $w=xy$ and $z=x/y$, we obtain $wz=x^2$ and $w/z=y^2$.
+    Since $x,y>0$, the inverse transformation is
+    \[
+    x=\sqrt{wz},\qquad y=\sqrt{\frac wz}.
+    \]
+    Therefore,
+    \[
+    J=\frac{\partial(x,y)}{\partial(w,z)}
+    =\begin{vmatrix}
+    \dfrac{\sqrt z}{2\sqrt w}&\dfrac{\sqrt w}{2\sqrt z}\\[6pt]
+    \dfrac{1}{2\sqrt{wz}}&-\dfrac{\sqrt w}{2z^{3/2}}
+    \end{vmatrix}
+    =-\frac{1}{2z},\qquad |J|=\frac{1}{2z}.
+    \]
+    The conditions $0<\sqrt{wz}<1$ and $0<\sqrt{w/z}<1$ are
+    equivalent to $0<w<1$ and $w<z<1/w$. Thus
+    \[
+    f_{W,Z}(w,z)=
+    \begin{cases}
+    \dfrac{1}{2z}, & 0<w<1,\ w<z<\dfrac1w,\\[5pt]
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+
+    \Needspace{14\baselineskip}
+    \item Uniformity in the unit disk gives
+    \[
+    f_{X,Y}(x,y)=
+    \begin{cases}
+    \dfrac1\pi, & x^2+y^2<1,\\[3pt]
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+    From $r=\sqrt{x^2+y^2}$, we have $y=\pm\sqrt{r^2-x^2}$.
+    First consider the positive branch $y=\sqrt{r^2-x^2}$.
+    Its Jacobian satisfies
+    \[
+    J_+=\frac{\partial(x,y)}{\partial(r,x)}
+    =\begin{vmatrix}
+    0&1\\[3pt]
+    \dfrac{r}{\sqrt{r^2-x^2}}&-\dfrac{x}{\sqrt{r^2-x^2}}
+    \end{vmatrix},
+    \qquad |J_+|=\frac{r}{\sqrt{r^2-x^2}}.
+    \]
+    The negative branch has the same absolute Jacobian,
+    $|J_-|=r/\sqrt{r^2-x^2}$. Adding both contributions gives
+    \[
+    f_{R,X}(r,x)=
+    \begin{cases}
+    \dfrac{2r}{\pi\sqrt{r^2-x^2}}, & 0<r<1,\ -r<x<r,\\[6pt]
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+
+    \Needspace{14\baselineskip}
+    \item The volume of the unit ball is $4\pi/3$, so
+    \[
+    f_{X,Y,Z}(x,y,z)=
+    \begin{cases}
+    \dfrac{3}{4\pi}, & x^2+y^2+z^2<1,\\[4pt]
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+    Use cylindrical coordinates
+    \[
+    x=\rho\cos\theta,\qquad y=\rho\sin\theta,\qquad z=z,
+    \qquad \rho=\sqrt{x^2+y^2}.
+    \]
+    Then $dx\,dy\,dz=\rho\,d\rho\,d\theta\,dz$.
+    Since $r^2=\rho^2+z^2$, we have
+    \[
+    \rho=\sqrt{r^2-z^2},\qquad
+    \frac{\partial\rho}{\partial r}=\frac r\rho,
+    \qquad \rho\,d\rho=r\,dr
+    \]
+    with $z$ fixed. Consequently,
+    \[
+    f_{R,\Theta,Z}(r,\theta,z)
+    =\frac{3}{4\pi}\rho\frac r\rho
+    =\frac{3r}{4\pi},
+    \qquad 0<r<1,\ -r<z<r,\ 0<\theta<2\pi.
+    \]
+    Integrating out $\theta$ yields
+    \[
+    f_{Z,R}(z,r)=\int_0^{2\pi}\frac{3r}{4\pi}\,d\theta
+    =\frac{3r}{2}.
+    \]
+    Thus
+    \[
+    f_{Z,R}(z,r)=
+    \begin{cases}
+    \dfrac{3r}{2}, & 0<r<1,\ -r<z<r,\\[4pt]
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+\end{enumerate}
+
+\end{homeworkProblem}
+\newpage
+\begin{homeworkProblem}[2]
+\textbf{Transformation of Continuous Random Variables:} Let $X$ be a continuous random variable with PDF
+    \[
+    f_X(x)=
+    \begin{cases}
+        2x, & 0<x<1,\\
+        0, & \text{otherwise}.
+    \end{cases}
+    \]
+
+    \begin{enumerate}
+        \item Let $Y=X^2$. Determine the support and PDF of $Y$.
+
+        \item Let $Z=-\ln X$. Determine the support and PDF of $Z$.
+        Identify the distribution of $Z$ and its parameter.
+
+        \item Based on the above results, describe a method to
+        generate samples of $X$ using a uniform random variable
+        $U\sim\mathrm{Unif}(0,1)$.
+    \end{enumerate}
+
+\solution
+For each monotone transformation, use the inverse and its absolute derivative.
+\begin{enumerate}[(i)]
+    \item Since $0<X<1$ and $Y=X^2$, we have $0<Y<1$.
+    The inverse transformation and its derivative are
+    \[
+    x=\sqrt y,\qquad \frac{dx}{dy}=\frac{1}{2\sqrt y}.
+    \]
+    Hence, for $0<y<1$,
+    \[
+    f_Y(y)=f_X(\sqrt y)\left|\frac{dx}{dy}\right|
+    =2\sqrt y\cdot\frac{1}{2\sqrt y}=1.
+    \]
+    Therefore,
+    \[
+    f_Y(y)=
+    \begin{cases}
+    1, & 0<y<1,\\
+    0, & \text{otherwise},
+    \end{cases}
+    \qquad Y\sim\operatorname{Unif}(0,1).
+    \]
+
+    \Needspace{11\baselineskip}
+    \item Since $Z=-\ln X$ and $0<X<1$, we have $Z>0$.
+    The inverse transformation is $x=e^{-z}$, with
+    $dx/dz=-e^{-z}$. Thus, for $z>0$,
+    \[
+    f_Z(z)=f_X(e^{-z})\left|\frac{dx}{dz}\right|
+    =2e^{-z}\cdot e^{-z}=2e^{-2z}.
+    \]
+    Therefore,
+    \[
+    f_Z(z)=
+    \begin{cases}
+    2e^{-2z}, & z>0,\\
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+    Hence $Z\sim\operatorname{Exp}(2)$, with rate parameter $2$.
+
+    \Needspace{9\baselineskip}
+    \item Since $X^2$ is uniform on $(0,1)$, generate
+    $U\sim\operatorname{Unif}(0,1)$ and set $X=\sqrt U$.
+    Indeed, for $0<x<1$,
+    \[
+    P(X\leq x)=P(\sqrt U\leq x)=P(U\leq x^2)=x^2.
+    \]
+    Differentiating gives $f_X(x)=2x$ on $(0,1)$, as required.
+\end{enumerate}
+
+\end{homeworkProblem}
+\newpage
+\begin{homeworkProblem}[3]
+\textbf{Proof of the Acceptance-Rejection Algorithm:}    Let $f(x)$ be a probability density function supported on
+    $[a,b]$, and suppose that $f(x)\leq c$ for all $x\in[a,b]$.
+    Consider the following sampling algorithm:
+
+    \begin{enumerate}
+        \item[Step 1:] Generate $Y\sim\mathrm{Unif}(a,b)$.
+        \item[Step 2:] Independently generate
+        $Z\sim\mathrm{Unif}(0,c)$.
+        \item[Step 3:] If $Z\leq f(Y)$, accept $Y$ and set $X=Y$.
+        Otherwise, repeat from Step 1 using independent samples.
+    \end{enumerate}
+
+    Answer the following questions:
+
+    \begin{enumerate}
+        \item Let $A=\{Z\leq f(Y)\}$ denote the acceptance event.
+        Compute the acceptance probability $\Pr(A)$.
+
+        \item Derive the conditional CDF
+        \[
+            F_{Y\mid A}(x)=\Pr(Y\leq x\mid A).
+        \]
+        Hence, prove that the accepted random variable $X$
+        has the desired PDF $f(x)$.
+
+        \item Compute the expected number of trials required
+        to generate one accepted sample. Explain how the choice
+        of $c$ affects the efficiency of the algorithm. (\textit{Hint: The number of trials until the first acceptance
+follows a geometric distribution.})
+    \end{enumerate}
+
+\solution
+\begin{enumerate}[(i)]
+    \item By independence, the joint PDF of $Y$ and $Z$ is
+    \[
+    f_{Y,Z}(y,z)=\frac{1}{c(b-a)},
+    \qquad a<y<b,\ 0<z<c.
+    \]
+    Since $A=\{Z\leq f(Y)\}$,
+    \begin{align*}
+    P(A)
+    &=\int_a^b\int_0^{f(y)}\frac{1}{c(b-a)}\,dz\,dy\\
+    &=\frac{1}{c(b-a)}\int_a^b f(y)\,dy
+    =\frac{1}{c(b-a)}.
+    \end{align*}
+
+    \Needspace{13\baselineskip}
+    \item For $a\leq x\leq b$,
+    \begin{align*}
+    P(Y\leq x,A)
+    &=\int_a^x\int_0^{f(y)}\frac{1}{c(b-a)}\,dz\,dy\\
+    &=\frac{1}{c(b-a)}\int_a^x f(y)\,dy.
+    \end{align*}
+    Therefore,
+    \[
+    F_{Y\mid A}(x)=\frac{P(Y\leq x,A)}{P(A)}
+    =\int_a^x f(y)\,dy,\qquad a\leq x\leq b.
+    \]
+    Including the values outside $[a,b]$, we obtain
+    \[
+    F_{Y\mid A}(x)=
+    \begin{cases}
+    0, & x<a,\\
+    \displaystyle\int_a^x f(y)\,dy, & a\leq x\leq b,\\[6pt]
+    1, & x>b.
+    \end{cases}
+    \]
+    Differentiating gives $f_{Y\mid A}(x)=f(x)$ almost everywhere.
+    Each trial uses independent samples, so repeating until acceptance
+    produces this same conditional distribution. Hence the accepted
+    random variable $X$ has the desired PDF $f(x)$.
+
+    \Needspace{12\baselineskip}
+    \item Each trial is accepted with probability
+    $p=1/[c(b-a)]$. Let $N$ be the number of trials up to and including
+    the first accepted sample. Then
+    \[
+    P(N=n)=(1-p)^{n-1}p,\qquad n=1,2,\ldots,
+    \]
+    so the geometric waiting-time formula gives
+    \[
+    \E[N]=\frac1p=c(b-a).
+    \]
+    A smaller valid value of $c$ increases the acceptance probability
+    and reduces the expected number of trials. Thus, choose $c$ as
+    small as possible while keeping $f(x)\leq c$ on $[a,b]$; the
+    smallest such bound is $\sup_{x\in[a,b]}f(x)$.
+\end{enumerate}
+
+\end{homeworkProblem}
+\newpage
+\begin{homeworkProblem}[4]
+\textbf{Monte Carlo Integration}
+
+Consider the definite integral
+\[
+    I = \int_{0}^{1} e^{-x^2}\,dx,
+\]
+whose integrand has no elementary antiderivative.
+To estimate its value using the Monte Carlo method,
+let
+\[
+    U_1,U_2,\ldots,U_N
+    \stackrel{\text{i.i.d.}}{\sim}
+    \mathrm{Unif}(0,1),
+\]
+and define the estimator
+\[
+    \hat{I}_N=\frac{1}{N}\sum_{i=1}^{N}e^{-U_i^2}.
+\]
+
+\begin{enumerate}
+
+    \item \textbf{Unbiasedness and Consistency:}
+
+    An estimator $\hat{I}_N$ is said to be unbiased
+    if its expected value equals the true quantity
+    being estimated, i.e.,
+    \[
+        \mathbb{E}[\hat{I}_N]=I.
+    \]
+
+    Prove that $\hat{I}_N$ is an unbiased estimator
+    of $I$. Furthermore, show that $\hat{I}_N$
+    converges to $I$ with probability $1$ as
+    $N\to\infty$, citing the appropriate limit theorem.
+
+    \item \textbf{Estimation Error:}
+
+    The root mean squared error (RMSE) of an estimator
+    $\hat{I}_N$ is defined as
+    \[
+        \mathrm{RMSE}(\hat{I}_N)
+        =\sqrt{\mathbb{E}[(\hat{I}_N-I)^2]}.
+    \]
+
+    Derive the variance of $\hat{I}_N$ and show that
+    \[
+        \mathrm{RMSE}(\hat{I}_N)
+        =\frac{\sigma}{\sqrt{N}},
+    \]
+    where $\sigma^2=\operatorname{Var}(e^{-U_1^2})$.
+
+    \textit{Hint: Use the unbiasedness of $\hat{I}_N$
+    and the independence of $U_1,\ldots,U_N$.}
+
+    \item \textbf{Confidence Interval:}
+
+    A $95\%$ confidence interval provides an interval
+    estimate of the unknown quantity $I$. If the
+    sampling experiment is repeated many times,
+    approximately $95\%$ of the constructed intervals
+    should contain the true value of $I$.
+
+    For sufficiently large $N$, the central limit theorem
+    gives
+    \[
+        \frac{\sqrt{N}(\hat{I}_N-I)}{\sigma}
+        \approx \mathcal{N}(0,1).
+    \]
+
+    Using the fact that
+    \[
+        \Pr(-1.96\leq Z\leq 1.96)\approx 0.95,
+        \qquad Z\sim\mathcal{N}(0,1),
+    \]
+    show that an approximate $95\%$ confidence interval
+    for $I$ is given by
+    \[
+        \left[
+        \hat{I}_N-1.96\frac{\sigma}{\sqrt{N}},
+        \hat{I}_N+1.96\frac{\sigma}{\sqrt{N}}
+        \right].
+    \]
+
+    In practice, when $\sigma$ is unknown, it can be
+    replaced by the sample standard deviation
+    \[
+        S_N=
+        \sqrt{\frac{1}{N-1}
+        \sum_{i=1}^{N}
+        \left(e^{-U_i^2}-\hat{I}_N\right)^2}.
+    \]
+
+    \item \textbf{Numerical Experiment (optinonal):} 
+
+    Write a Python script to compute $\hat{I}_N$
+    and its approximate $95\%$ confidence interval
+    for $N=10^2,10^3,10^4,10^5$, using $S_N$
+    in place of $\sigma$.
+    Compare your estimates with the reference value
+    \[
+        I\approx 0.746824132812427.
+    \]
+
+    For each value of $N$, independently repeat the
+    experiment $100$ times and compute the empirical
+    RMSE:
+    \[
+        \widehat{\mathrm{RMSE}}_N
+        =\sqrt{\frac{1}{100}
+        \sum_{j=1}^{100}
+        \left(\hat{I}_N^{(j)}-I\right)^2},
+    \]
+    where $\hat{I}_N^{(j)}$ denotes the estimate
+    obtained in the $j$-th experiment.
+
+    Plot the empirical RMSE versus $N$ on a log-log
+    scale and compare it with the theoretical
+    convergence rate $N^{-1/2}$.
+
+\end{enumerate}
+
+\solution
+Let $V_i=e^{-U_i^2}$. Then $V_1,V_2,\ldots$ are i.i.d., and
+$\hat I_N=N^{-1}\sum_{i=1}^N V_i$.
+\begin{enumerate}[(i)]
+    \item Since $U_i\sim\operatorname{Unif}(0,1)$,
+    \[
+    \E[V_i]=\int_0^1 e^{-u^2}f_{U_i}(u)\,du
+    =\int_0^1 e^{-u^2}\,du=I.
+    \]
+    By linearity of expectation,
+    \[
+    \E[\hat I_N]
+    =\frac1N\sum_{i=1}^N\E[V_i]
+    =\frac1N\cdot NI=I.
+    \]
+    Hence $\hat I_N$ is unbiased.
+
+    Since $e^{-1}<V_i<1$, we have $\E[|V_i|]<\infty$.
+    The strong law of large numbers therefore gives
+    \[
+    \hat I_N=\frac1N\sum_{i=1}^N V_i
+    \xrightarrow{\mathrm{a.s.}}\E[V_1]=I.
+    \]
+    Equivalently, $P(\lim_{N\to\infty}\hat I_N=I)=1$.
+
+    \Needspace{14\baselineskip}
+    \item Write $\sigma^2=\Var(V_1)=\Var(e^{-U_1^2})$.
+    By independence,
+    \begin{align*}
+    \Var(\hat I_N)
+    &=\Var\left(\frac1N\sum_{i=1}^N V_i\right)
+    =\frac1{N^2}\sum_{i=1}^N\Var(V_i)\\
+    &=\frac{N\sigma^2}{N^2}=\frac{\sigma^2}{N}.
+    \end{align*}
+    Using the unbiasedness proved in (i), we obtain
+    \begin{align*}
+    \operatorname{RMSE}(\hat I_N)
+    &=\sqrt{\E[(\hat I_N-I)^2]}\\
+    &=\sqrt{\E[(\hat I_N-\E[\hat I_N])^2]}
+    =\sqrt{\Var(\hat I_N)}
+    =\frac{\sigma}{\sqrt N}.
+    \end{align*}
+
+    \Needspace{15\baselineskip}
+    \item By the central limit theorem, for sufficiently large $N$,
+    \[
+    P\left(-1.96\leq
+    \frac{\sqrt N(\hat I_N-I)}{\sigma}
+    \leq1.96\right)\approx0.95.
+    \]
+    Rearranging the inequalities gives
+    \[
+    -1.96\frac{\sigma}{\sqrt N}
+    \leq\hat I_N-I\leq1.96\frac{\sigma}{\sqrt N},
+    \]
+    or equivalently,
+    \[
+    \hat I_N-1.96\frac{\sigma}{\sqrt N}
+    \leq I\leq
+    \hat I_N+1.96\frac{\sigma}{\sqrt N}.
+    \]
+    Thus an approximate $95\%$ confidence interval is
+    \[
+    \left[\hat I_N-1.96\frac{\sigma}{\sqrt N},\quad
+    \hat I_N+1.96\frac{\sigma}{\sqrt N}\right].
+    \]
+    In practice, replacing $\sigma$ by $S_N$ gives
+    \[
+    \left[\hat I_N-1.96\frac{S_N}{\sqrt N},\quad
+    \hat I_N+1.96\frac{S_N}{\sqrt N}\right].
+    \]
+
+    \Needspace{4\baselineskip}
+    \item The Python code, numerical results, and log-log plot for
+    $N=10^2,10^3,10^4,10^5$ are provided in the appendix.
+\end{enumerate}
+
+\end{homeworkProblem}
+
+\clearpage
+\rhead{Appendix}
+\lfoot{}
+\section{Appendix: Python Code and Numerical Results}
+\subsection{Numerical Results}
+The experiment uses NumPy's random generator with seed $42$.
+For each sample size, one experiment provides the estimate and the
+approximate $95\%$ confidence interval using the sample standard
+deviation $S_N$. A further $100$ independent experiments are used to
+compute the empirical RMSE.
+
+\medskip
+The reference value is $I\approx0.746824132812427$.
+The theoretical variance of $V_1=e^{-U_1^2}$ is
+\[
+\sigma^2=\int_0^1 e^{-2u^2}\,du-I^2
+=\frac{\sqrt\pi}{2\sqrt2}\operatorname{erf}(\sqrt2)-I^2,
+\qquad \sigma\approx0.20099184.
+\]
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$N$ & $\hat I_N$ & Approximate $95\%$ CI & Absolute error & Empirical RMSE & $\sigma/\sqrt N$ \\
+\midrule
+
+    $10^{2}$ & 0.75835314 & $[0.72134189, 0.79536438]$ & 0.01152900 & 0.01946563 & 0.02009918 \\
+    $10^{3}$ & 0.73620982 & $[0.72373929, 0.74868034]$ & 0.01061432 & 0.00635101 & 0.00635592 \\
+    $10^{4}$ & 0.74753830 & $[0.74360397, 0.75147264]$ & 0.00071417 & 0.00203070 & 0.00200992 \\
+    $10^{5}$ & 0.74659734 & $[0.74535297, 0.74784170]$ & 0.00022680 & 0.00057035 & 0.00063559 \\
+
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+All four confidence intervals in this run contain the reference value.
+The empirical RMSE is close to $\sigma/\sqrt N$, and its log-log curve
+approximately follows a straight line with slope $-1/2$.
+The remaining variation reflects the finite number of repetitions.
+
+\begin{center}
+\includegraphics[width=0.88\textwidth]{SI140A_HW_10_RMSE.png}
+\end{center}
+
+\clearpage
+\subsection{Python Source Code}
+\lstinputlisting{SI140A_HW_10.py}
+
+\end{document}

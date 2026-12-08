@@ -1,0 +1,32 @@
+Reference value = 0.746824132812427
+Random seed = 42; repetitions = 100
+Theoretical standard deviation = 0.20099184
+
+N = 100
+Estimate = 0.75835314
+95% CI = [0.72134189, 0.79536438]
+Absolute error = 0.01152900
+Empirical RMSE = 0.01946563
+Theoretical RMSE = 0.02009918
+
+N = 1000
+Estimate = 0.73620982
+95% CI = [0.72373929, 0.74868034]
+Absolute error = 0.01061432
+Empirical RMSE = 0.00635101
+Theoretical RMSE = 0.00635592
+
+N = 10000
+Estimate = 0.74753830
+95% CI = [0.74360397, 0.75147264]
+Absolute error = 0.00071417
+Empirical RMSE = 0.00203070
+Theoretical RMSE = 0.00200992
+
+N = 100000
+Estimate = 0.74659734
+95% CI = [0.74535297, 0.74784170]
+Absolute error = 0.00022680
+Empirical RMSE = 0.00057035
+Theoretical RMSE = 0.00063559
+
