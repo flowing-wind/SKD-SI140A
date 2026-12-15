@@ -1,0 +1,496 @@
+% !TeX program = xelatex
+% Compile with XeLaTeX in Overleaf.
+
+
+\documentclass[a4paper]{article}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+\usepackage{needspace}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}[=v4] % The homework template uses version 4 marks.
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#11}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2026-12-22}
+\newcommand{\hmwkAuthorName}{杨涵}
+\newcommand{\hmwkAuthorID}{2025531064}
+
+
+%
+% Title Page
+%
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\par\addvspace{\baselineskip}\Needspace{4\baselineskip}\noindent\textbf{\large Solution}\par\nobreak\smallskip}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Dec. 22, 2026, 18:00 UTC+8}
+\title{SI 140A-01  Probability \& Statistics for EECS, Fall 2026 \\
+Homework 11}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework.
+\end{itemize}
+\newpage
+
+\begin{homeworkProblem}[1] \textbf{(10pts)}
+   Prove the following relations:
+   \begin{itemize}
+    \item $\text{E}[g(Y) | Y] = g(Y)$, where $g()$ is an abitrary function;
+   \item $E((Y-E(Y |X))^2|X) = E(Y^2|X)-(E(Y|X))^2$;
+ %  \item $E(Y |E(Y |X)) = E(Y |X).$
+   \end{itemize}
+
+\solution
+\begin{enumerate}[(i)]
+    \item Since $g(Y)$ is completely determined by $Y$, we can take it outside the conditional expectation. Thus
+    \[
+    \E[g(Y)\mid Y]
+    =\E[g(Y)\cdot 1\mid Y]
+    =g(Y)\cdot\E[1\mid Y]
+    =g(Y)\cdot 1=g(Y).
+    \]
+
+    \item Let $m=m(X)=\E[Y\mid X]$. Since $m$ is a function of $X$,
+    $\E[mY\mid X]=m\E[Y\mid X]=m^2$ and $\E[m^2\mid X]=m^2$. Thus
+    \begin{align*}
+    \E[(Y-m)^2\mid X]
+    &=\E[Y^2-2mY+m^2\mid X]\\
+    &=\E[Y^2\mid X]-2\E[mY\mid X]+\E[m^2\mid X]\\
+    &=\E[Y^2\mid X]-2m^2+m^2
+    =\E[Y^2\mid X]-m^2.
+    \end{align*}
+    Therefore,
+    \[
+    \E\bigl[(Y-\E[Y\mid X])^2\mid X\bigr]
+    =\E[Y^2\mid X]-(\E[Y\mid X])^2.
+    \]
+\end{enumerate}
+\end{homeworkProblem}
+\newpage
+
+\begin{homeworkProblem}[2] \textbf{(30pts)}
+Let $X$ be the height of a randomly chosen adult man, and $Y$ be his father's height, where $X$ and $Y$ have been standardized to have mean $0$ and standard deviation $1$. Suppose that $(X, Y)$ is Bivariate Normal, with $X, Y \sim N(0, 1)$ and $\text{Corr}(X, Y) = \rho$.
+
+\medskip
+
+\begin{enumerate}
+    \item Let $y = ax + b$ be the equation of the best line for predicting $Y$ from $X$ (in the sense of minimizing the mean squared error), e.g., if we were to observe $X = 1.3$ then we would predict that $Y$ is $1.3a + b$. Now suppose that we want to use $Y$ to predict $X$, rather than using $X$ to predict $Y$. Give and explain an \emph{intuitive guess} for what the slope is of the best line for predicting $X$ from $Y$.
+
+    \medskip
+
+    \item Find a constant $c$ (in terms of $\rho$) and an r.v. $V$ such that $Y = cX + V$, with $V$ independent of $X$.
+      \emph{Hint:} Start by finding $c$ such that $\text{Cov}(X, Y - cX) = 0$.
+
+    \medskip
+
+    \item Find a constant $d$ (in terms of $\rho$) and an r.v. $W$ such that $X = dY + W$, with $W$ independent of $Y$.
+
+    \medskip
+
+    \item Find $E[Y|X]$ and $E[X|Y]$.
+
+    \medskip
+
+    \item Compare (a) and (d), giving a clear and correct intuitive explanation.
+\end{enumerate}
+
+\solution
+\begin{enumerate}[(i)]
+    \item Since $X$ and $Y$ have the same standard normal distribution and
+    their joint distribution is symmetric under the exchange of $X$ and $Y$,
+    the two prediction problems should be statistically identical.
+    Thus the best line for predicting $X$ from $Y$ should also have slope $a$.
+
+    \Needspace{7\baselineskip}
+    \item Write $Y=cX+V$, where $V=Y-cX$. Choose $c$ so that
+    $\Cov(X,Y-cX)=0$. Then
+    \begin{align*}
+    \Cov(X,Y-cX)
+    &=\Cov(X,Y)-c\Cov(X,X)\\
+    &=\Cov(X,Y)-c\Var(X)=\rho-c=0.
+    \end{align*}
+    Thus $c=\rho$ and $V=Y-\rho X$. Since $(X,V)$ is a linear
+    transformation of the bivariate normal vector $(X,Y)$, $X$ and $V$
+    are jointly normal. Hence $\Cov(X,V)=0$ implies independence.
+
+    \Needspace{6\baselineskip}
+    \item Let $W=X-dY$. Then
+    \begin{align*}
+    \Cov(Y,W)
+    &=\Cov(Y,X-dY)=\Cov(Y,X)-d\Cov(Y,Y)\\
+    &=\rho-d\Var(Y)=\rho-d=0.
+    \end{align*}
+    Thus $d=\rho$ and $W=X-\rho Y$. Joint normality and zero covariance
+    imply that $Y$ and $W$ are independent.
+
+    \Needspace{6\baselineskip}
+    \item Using the independence of $X$ and $V$, we have
+    \begin{align*}
+    \E[Y\mid X]
+    &=\E[\rho X+V\mid X]
+    =\rho\E[X\mid X]+\E[V\mid X]\\
+    &=\rho X+\E[V]=\rho X+\E[Y-\rho X]
+    =\rho X+0-\rho\cdot 0=\rho X.
+    \end{align*}
+    Similarly, $\E[X\mid Y]=\rho Y+\E[W]=\rho Y$.
+
+    \Needspace{3\baselineskip}
+    \item The conditional mean minimizes mean squared error, so the best
+    lines are $\hat y=\rho x$ and $\hat x=\rho y$. Swapping $X$ and $Y$
+    leaves the prediction rule unchanged. A standardized height of $1$
+    predicts $\rho$ in either direction, confirming the slope $a=\rho$ in (i).
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[3] \textbf{(15pts)}
+ We wish to estimate an unknown parameter $\theta$, based on an r.v. $X$ we will get to observe. As in the Bayesian perspective, assume that $X$ and $\theta$ have a joint distribution. Let $\hat{\theta}$ be the estimator (which is a function of $X$). Then $\hat{\theta}$ is said to be \textit{unbiased} if $E(\hat{\theta}|\theta) = \theta$, and $\hat{\theta}$ is said to be the \textit{Bayes procedure} if $E(\theta|X) = \hat{\theta}$.
+
+\begin{enumerate}
+    \item Let $\hat{\theta}$ be unbiased. Find $E(\hat{\theta} - \theta)^2$  in terms of marginal moments of $\hat{\theta}$ and $\theta$ (i.e., $E(\theta^k),E(\hat{\theta}^k)$, $k=1,2,...$).
+
+Hint: Condition on $\theta$.
+
+\item Repeat (a), except in this part suppose that $\hat{\theta}$ is the \textit{Bayes procedure} rather than assuming that it is unbiased.
+
+Hint: Condition on $X$.
+
+\item Show that it is \textit{impossible} for $\hat{\theta}$ to be both the Bayes procedure and unbiased, except in silly problems where we get to know $\theta$ perfectly by observing $X$.
+
+Hint: If $Y$ is a nonnegative r.v. with mean 0, then $P(Y = 0) = 1$.
+\end{enumerate}
+
+\solution
+\begin{enumerate}[(i)]
+    \item Suppose that $\hat\theta$ is unbiased, so $\E[\hat\theta\mid\theta]=\theta$.
+    Expanding the square gives
+    \[
+    \E[(\hat\theta-\theta)^2]
+    =\E[\hat\theta^2]-2\E[\hat\theta\theta]+\E[\theta^2].
+    \]
+    Conditioning on $\theta$, we obtain
+    \[
+    \E[\hat\theta\theta]
+    =\E\bigl[\E[\hat\theta\theta\mid\theta]\bigr]
+    =\E\bigl[\theta\E[\hat\theta\mid\theta]\bigr]
+    =\E[\theta^2].
+    \]
+    Thus
+    \[
+    \E[(\hat\theta-\theta)^2]=\E[\hat\theta^2]-\E[\theta^2].
+    \]
+
+    \Needspace{8\baselineskip}
+    \item If $\hat\theta$ is the Bayes procedure, then
+    $\E[\theta\mid X]=\hat\theta$. Since $\hat\theta$ is a function of $X$,
+    conditioning on $X$ gives
+    \[
+    \E[\hat\theta\theta]
+    =\E\bigl[\E[\hat\theta\theta\mid X]\bigr]
+    =\E\bigl[\hat\theta\E[\theta\mid X]\bigr]
+    =\E[\hat\theta^2].
+    \]
+    Thus
+    \[
+    \E[(\hat\theta-\theta)^2]=\E[\theta^2]-\E[\hat\theta^2].
+    \]
+
+    \Needspace{11\baselineskip}
+    \item For $Y\geq 0$, if $\E[Y]=0$, then $P(Y=0)=1$.
+    If $\hat\theta$ is both unbiased and the Bayes procedure, adding
+    the results of (i) and (ii) gives
+    \[
+    2\E[(\hat\theta-\theta)^2]=0,
+    \qquad\text{so}\qquad
+    \E[(\hat\theta-\theta)^2]=0.
+    \]
+    Since $(\hat\theta-\theta)^2\geq 0$, we have
+    \[
+    P\bigl((\hat\theta-\theta)^2=0\bigr)=1
+    \quad\Longrightarrow\quad P(\hat\theta=\theta)=1
+    \quad\Longrightarrow\quad \hat\theta=\theta\quad\text{almost surely}.
+    \]
+    Since $\hat\theta=g(X)$ is a function of $X$, we have $\theta=g(X)$
+    almost surely. Thus $\hat\theta$ can be both unbiased and the Bayes
+    procedure only if observing $X$ determines $\theta$ exactly.
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[4]\textbf{(20pts)}
+ Paul and $n$ other runners compete in a marathon. Their times are independent continuous r.v.s with CDF $F$.
+\begin{enumerate}
+    \item  For $j = 1, 2, \dots, n$, let $A_j$ be the event that anonymous runner $j$ completes the race faster than Paul. Explain whether the events $A_j$ are independent, and whether they are conditionally independent given Paul's time to finish the race.
+
+\item For the rest of this problem, let $N$ be the number of runners who finish faster than Paul. Find $E(N)$.
+
+\item Find the conditional distribution of $N$, given that Paul's time to finish the marathon is $t$.
+
+\item Find $\text{Var}(N)$.
+
+Hint: (1) Let $T$ be Paul's time; condition on $T$ and use Eve's law. (2) Or use indicator r.v.s.
+\end{enumerate}
+
+\solution
+\begin{enumerate}[(i)]
+    \item For $i\ne j$, symmetry gives $P(A_i)=P(A_j)=1/2$.
+    Both runners beat Paul in two of the six equally likely finishing
+    orders of the three runners. Thus $A_i$ and $A_j$ are dependent, since
+    \[
+    P(A_i\cap A_j)=\frac26=\frac13
+    \ne\frac14=P(A_i)P(A_j).
+    \]
+    Let $T$ and $T_j$ denote Paul's and runner $j$'s times. Given $T=t$,
+    $A_j=\{T_j<t\}$, so $P(A_j\mid T=t)=F(t)$.
+    Independence of the finishing times gives, for any nonempty $S\subseteq\{1,\ldots,n\}$,
+    \[
+    P\left(\bigcap_{j\in S}A_j\,\middle|\,T=t\right)
+    =F(t)^{|S|}=\prod_{j\in S}P(A_j\mid T=t).
+    \]
+    In particular, $P(A_i\cap A_j\mid T=t)=F(t)^2$.
+    Thus the events $A_j$ are conditionally independent given $T$.
+
+    \Needspace{6\baselineskip}
+    \item Define the indicators $I_j$ by
+    \[
+    I_j=
+    \begin{cases}
+    1, & T_j<T,\\
+    0, & T_j\geq T
+    \end{cases},
+    \qquad
+    N=\sum_{j=1}^n I_j,\qquad
+    \E[I_j]=P(A_j)=\frac12.
+    \]
+    By linearity of expectation, $\E[N]=\sum_{j=1}^n\E[I_j]=n/2$.
+
+    \Needspace{3\baselineskip}
+    \item Given $T=t$, the $I_j$ are independent with
+    $I_j\mid T=t\sim\operatorname{Bernoulli}(F(t))$.
+    Their sum therefore satisfies $N\mid T=t\sim\operatorname{Binomial}(n,F(t))$.
+
+    \Needspace{13\baselineskip}
+    \item By Eve's law, $\Var(N)=\E[\Var(N\mid T)]+\Var(\E[N\mid T])$.
+    From (iii), we have
+    \[
+    \E[N\mid T]=nF(T),\qquad \Var(N\mid T)=nF(T)(1-F(T)).
+    \]
+    Since $F$ is continuous, $U=F(T)\sim\operatorname{Unif}(0,1)$. Thus
+    \[
+    \E[U]=\int_0^1 u\,du=\frac12,\qquad
+    \E[U^2]=\int_0^1 u^2\,du=\frac13,\qquad
+    \Var(U)=\frac13-\frac14=\frac1{12}.
+    \]
+    Substituting these moments into Eve's law gives
+    \begin{gather*}
+    \E[nU(1-U)]=n\left(\frac12-\frac13\right)=\frac n6,
+    \qquad \Var(nU)=n^2\Var(U)=\frac{n^2}{12},\\[3pt]
+    \Var(N)=\frac n6+\frac{n^2}{12}=\frac{n(n+2)}{12}.
+    \end{gather*}
+\end{enumerate}
+\end{homeworkProblem}
+
+
+\newpage
+\begin{homeworkProblem}[5]\textbf{(25pts)}
+Two basketball teams, $A$ and $B$, play an $n$ game match. Let $X_j$ be the indicator of team $A$ winning the $j$th game. Given $p$, the r.v.s $X_1, \dots, X_n$ are i.i.d. with $X_j|p \sim \text{Bern}(p)$. But $p$ is unknown, so we will treat it as an r.v. Let the prior distribution be $p \sim \text{Unif}(0, 1)$, and let $X$ be the number of wins for team $A$.
+
+\begin{enumerate}
+     \item   Find $E(X)$ and $\text{Var}(X)$.
+
+\item Use Adam's law to find the probability that team $A$ will win game $j + 1$, given that they win exactly $a$ of the first $j$ games. (The previous exercise, which is closely related, involves an equivalent LOTP proof.)
+
+Hint: letting $C$ be the event that team $A$ wins exactly $a$ of the first $j$ games,
+$$P(X_{j+1} = 1|C) = E(X_{j+1}|C) = E(E(X_{j+1}|C, p)|C) = E(p|C).$$
+
+\item Find the PMF of $X$. %(There are various ways to do this, including a very fast way to see it based on results from earlier chapters.)
+ %Let $X$ and $Y$ be random variables with finite variances, and let $W = Y - E(Y|X)$. This is a \textit{residual}: the difference between the true value of $Y$ and the predicted value of $Y$ based on $X$.
+%\begin{enumerate}
+   % \item  Compute $E(W)$ and $E(W|X)$.
+
+%\item Compute $\text{Var}(W)$, for the case that $W|X \sim \mathcal{N}(0, X^2)$ with $X \sim \mathcal{N}(0, 1)$.
+\end{enumerate}
+
+\solution
+\begin{enumerate}[(i)]
+    \item Given $p$, the $X_j$ are i.i.d. $\operatorname{Bern}(p)$,
+    so $X\mid p\sim\operatorname{Binomial}(n,p)$. The conditional mean
+    and variance are $\E[X\mid p]=np$ and $\Var(X\mid p)=np(1-p)$.
+    Since $p\sim\operatorname{Unif}(0,1)$,
+    \begin{align*}
+    \E[X]
+    &=\E\bigl[\E[X\mid p]\bigr]=\E[np]=n\E[p]=\frac n2,\\
+    \Var(X)
+    &=\E[\Var(X\mid p)]+\Var(\E[X\mid p])\\
+    &=\E[np(1-p)]+\Var(np)
+    =n\left(\frac12-\frac13\right)+\frac{n^2}{12}
+    =\frac{n(n+2)}{12}.
+    \end{align*}
+
+    \Needspace{14\baselineskip}
+    \item Let $C=\{\sum_{i=1}^j X_i=a\}$. Given $p$, the outcome of
+    game $j+1$ is independent of the first $j$ outcomes.
+    Thus $\E[X_{j+1}\mid C,p]=\E[X_{j+1}\mid p]=p$, and Adam's law gives
+    \[
+    P(X_{j+1}=1\mid C)=\E[X_{j+1}\mid C]
+    =\E\bigl[\E[X_{j+1}\mid C,p]\mid C\bigr]=\E[p\mid C].
+    \]
+    The likelihood is $P(C\mid p=u)=\binom ja u^a(1-u)^{j-a}$.
+    With the uniform prior, Bayes' rule gives
+    \[
+    f_{p\mid C}(u)\propto P(C\mid p=u)f_p(u)
+    \propto u^a(1-u)^{j-a},\qquad 0<u<1.
+    \]
+    Thus $p\mid C\sim\operatorname{Beta}(a+1,j-a+1)$, so
+    \[
+    P(X_{j+1}=1\mid C)=\E[p\mid C]
+    =\frac{a+1}{a+1+j-a+1}=\frac{a+1}{j+2}.
+    \]
+
+    \Needspace{10\baselineskip}
+    \item Given $p=u$, we have $X\mid p=u\sim\operatorname{Binomial}(n,u)$.
+    For $k=0,1,\ldots,n$,
+    \begin{align*}
+    P(X=k)
+    &=\int_0^1 P(X=k\mid p=u)f_p(u)\,du
+    =\int_0^1\binom nk u^k(1-u)^{n-k}\,du\\
+    &=\binom nk \mathrm{B}(k+1,n-k+1)
+    =\frac{n!}{k!(n-k)!}\cdot\frac{k!(n-k)!}{(n+1)!}
+    =\frac{n!}{(n+1)!}=\frac1{n+1}.
+    \end{align*}
+    Hence the PMF is
+    \[
+    P(X=k)=
+    \begin{cases}
+    \dfrac1{n+1}, & k=0,1,\ldots,n,\\[4pt]
+    0, & \text{otherwise}.
+    \end{cases}
+    \]
+\end{enumerate}
+\end{homeworkProblem}
+
+
+\end{document}
